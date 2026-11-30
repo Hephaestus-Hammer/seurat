@@ -10,7 +10,8 @@ export-env = "pixi workspace export conda-environment --name $(basename $(git re
 
 [dependencies]
 r-base = ">=4.5"
-r-seurat = ">=5.0.0"
+r-seurat = ">=6"
+r-leidenbase = "*"   # Suggests since Seurat 6; FindClusters leiden needs it
 bioconductor-anndatar = "*"
 bioconductor-rhdf5 = "*"
 bioconductor-hdf5array = "*"
