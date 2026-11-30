@@ -2,7 +2,7 @@
 suppressPackageStartupMessages({
   library(Seurat)
   library(anndataR)
-  library(optparse)
+  library(argparser)
   library(data.table)
   library(yaml)
   library(rhdf5)

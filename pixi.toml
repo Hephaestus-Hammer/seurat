@@ -16,7 +16,6 @@ bioconductor-anndatar = "*"
 bioconductor-rhdf5 = "*"
 bioconductor-hdf5array = "*"
 "r-data.table" = "*"
-r-optparse = "*"
 r-magrittr = "*"
 r-yaml = "*"
 r-argparser = "*"   # used by the vendored src/common/cli.R helpers
