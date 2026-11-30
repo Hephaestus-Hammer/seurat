@@ -7,6 +7,11 @@ entrypoints:
   knn: knn.R
   cluster: cluster.R
   normalize: normalize.R
+  # pca, knn and cluster under denet (<output_dir>/denet.jsonl, module.log) if it is installed,
+  # unprofiled otherwise: src/prof.py, run with Python (denet brings it into the env).
+  pca-prof: prof-pca.py
+  knn-prof: prof-knn.py
+  cluster-prof: prof-cluster.py
 
 # Shared CLI helpers (R) vendored under src/common/ via `pixi run -e bootstrap sync`.
 templates:

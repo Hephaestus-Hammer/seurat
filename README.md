@@ -59,6 +59,13 @@ pixi run Rscript cluster.R --output_dir <dir> --name <name> \
 # -> <name>_clusters.tsv
 ```
 
+Profiled twins, `pca-prof`, `knn-prof` and `cluster-prof` (`prof-*.py`,
+`src/prof.py`): the same R script, same arguments, run under
+[denet](https://github.com/btraven00/denet), which writes `<output_dir>/denet.jsonl`
+(CPU, memory, threads) and `module.log`. Without denet they run the script
+unprofiled. The wrapper is Python, which denet brings into the environment.
+The obkit logger is vendored (`src/obkit_logger.R`), so phases need nothing extra.
+
 ## Conda environment export
 
 ```sh
