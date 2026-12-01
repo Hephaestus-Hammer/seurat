@@ -37,6 +37,15 @@ Output: `<output_dir>/<name>_normalized_selected.h5`
 - `seurat_vst` — VST on all cells jointly (`FindVariableFeatures`)
 - `seurat_vst_batch` — VST run per batch, features aggregated with `SelectIntegrationFeatures`
 
+## Profiling (optional)
+
+`pca` and `cluster` have profiled twins, `pca-prof` and `cluster-prof`
+(`prof-*.py`, `src/prof.py`): the same R script, same arguments, run under
+[denet](https://github.com/btraven00/denet), which writes `<output_dir>/denet.jsonl`
+(CPU, memory, threads) and `module.log`. Without denet (or without Python, which
+runs the wrapper) they run the script unprofiled. Phases are logged by the vendored
+obkit logger (`src/obkit_logger.R`), so nothing else is needed.
+
 ## Conda environment export
 
 ```sh
