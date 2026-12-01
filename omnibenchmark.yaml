@@ -4,13 +4,10 @@ entrypoints:
   select: select.R
   integrate: integrate.R
   pca: pca.R
-  cluster: cluster.R
-  normalize: normalize.R
-  # pca and cluster under denet (<output_dir>/denet.jsonl, module.log) if it is installed,
-  # unprofiled otherwise: src/prof.py, run with the system's python3. Files, not
-  # `denet pca.R`: ob runs an entrypoint as a file path.
   pca-prof: prof-pca.py
+  cluster: cluster.R
   cluster-prof: prof-cluster.py
+  normalize: normalize.R
 
 # Shared CLI helpers (R) vendored under src/common/ via `pixi run -e bootstrap sync`.
 templates:
