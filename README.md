@@ -42,8 +42,9 @@ Output: `<output_dir>/<name>_normalized_selected.h5`
 `pca` and `cluster` have profiled twins, `pca-prof` and `cluster-prof`
 (`prof-*.py`, `src/prof.py`): the same R script, same arguments, run under
 [denet](https://github.com/btraven00/denet), which writes `<output_dir>/denet.jsonl`
-(CPU, memory, threads) and `module.log`. Without denet (or without Python, which
-runs the wrapper) they run the script unprofiled. Phases are logged by the vendored
+(CPU, memory, threads), with the script's output in `module.log` and `module.err`.
+Without denet they run the script unprofiled. The wrapper is Python, so the `-prof`
+entrypoints need `python3`; the plain ones do not. Phases are logged by the vendored
 obkit logger (`src/obkit_logger.R`), so nothing else is needed.
 
 ## Conda environment export
