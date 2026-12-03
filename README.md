@@ -39,7 +39,7 @@ Output: `<output_dir>/<name>_normalized_selected.h5`
 
 ## Profiling (optional)
 
-`pca` and `cluster` have profiled twins, `pca-prof` and `cluster-prof`, which run the
+`pca` and `cluster` entrypoints have profiled twins, `pca-prof` and `cluster-prof`, which run the
 same R script under [denet](https://github.com/btraven00/denet): `denet --json run
 pca.R`. denet must be on `PATH` in the job's environment. With `--json` the JSONL trace
 (CPU, memory, threads) goes to stdout and the script's own output to stderr; under
