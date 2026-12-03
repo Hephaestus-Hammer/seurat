@@ -10,12 +10,12 @@ export-env = "pixi workspace export conda-environment --name $(basename $(git re
 
 [dependencies]
 r-base = ">=4.5"
-r-seurat = ">=5.0.0"
+r-seurat = ">=6"
+r-leidenbase = "*"   # Suggests since Seurat 6; FindClusters leiden needs it
 bioconductor-anndatar = "*"
 bioconductor-rhdf5 = "*"
 bioconductor-hdf5array = "*"
 "r-data.table" = "*"
-r-optparse = "*"
 r-magrittr = "*"
 r-yaml = "*"
 r-argparser = "*"   # used by the vendored src/common/cli.R helpers
@@ -26,7 +26,7 @@ bioconductor-scran = "*"
 bioconductor-scuttle = "*"
 bioconductor-singlecellexperiment = "*"
 # TODO: add r-obkit
-# denet: the time and memory trace concordance-bench's stage wrapper runs every script under
+# denet: the -prof entrypoints run each script under it (pixi.lock predates this line: run `pixi lock`)
 denet = ">=0.10.3"
 
 # Bootstrap tooling, kept out of the (heavy) R default env. `pixi run -e bootstrap

@@ -60,6 +60,17 @@ pixi run Rscript cluster.R --output_dir <dir> --name <name> \
 # -> <name>_clusters.tsv
 ```
 
+## Profiling (optional)
+
+`pca`, `knn` and `cluster` entrypoints have profiled twins, `pca-prof`, `knn-prof` and `cluster-prof`, which run the
+same R script under [denet](https://github.com/btraven00/denet): `denet --json run
+pca.R`. denet must be on `PATH` in the job's environment. With `--json` the JSONL trace
+(CPU, memory, threads) goes to stdout and the script's own output to stderr; under
+omnibenchmark both land in the job's log. The script runs with the same arguments and
+writes the same outputs, and the exit code is the script's.
+
+Phases are logged by the vendored obkit logger (`src/obkit_logger.R`).
+
 ## Conda environment export
 
 ```sh

@@ -7,12 +7,12 @@ channels:
 - nodefaults
 dependencies:
 - r-base >=4.5
-- r-seurat >=5.0.0
+- r-seurat >=6
+- r-leidenbase *
 - bioconductor-anndatar *
 - bioconductor-rhdf5 *
 - bioconductor-hdf5array *
 - r-data.table *
-- r-optparse *
 - r-magrittr *
 - r-yaml *
 - r-argparser *
