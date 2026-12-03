@@ -53,6 +53,7 @@ pixi run Rscript knn.R --output_dir <dir> --name <name> \
   --embedding_tsv <name>_embedding.tsv --k 20 --random_seed 0
 # -> <name>_neighbors.h5: distances (kNN graph, Euclidean) and connectivities (SNN graph)
 #    FindNeighbors defaults: k 20, annoy (50 trees), prune.SNN 1/15; --n_dims 0 = every PC
+#    --connectivities native|snn|umap: the weights in /connectivities (native = Seurat's SNN)
 
 pixi run Rscript cluster.R --output_dir <dir> --name <name> \
   --neighbors_h5 <name>_neighbors.h5 --flavor louvain_original --resolution 0.8 --random_seed 0

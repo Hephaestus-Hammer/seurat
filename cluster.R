@@ -33,7 +33,7 @@ parse_cluster_args <- function(argv = commandArgs(trailingOnly = TRUE)) {
                     help = "Clustering algorithm (louvain_original|louvain_multilevel_refinement|slm|leiden)")
   p <- add_argument(p, "--resolution", type = "numeric", help = "Clustering resolution")
   p <- add_argument(p, "--random_seed", type = "integer", help = "Random seed")
-  parse_args(p, argv)
+  parse_args_outputs(p, argv)  # argparser, minus --output id=PATH (api 0.8)
 }
 
 main <- function() {
@@ -67,7 +67,7 @@ main <- function() {
   })
 
   phase("write", function(attrs) {
-    out <- file.path(args$output_dir, paste0(args$name, "_clusters.tsv"))
+    out <- output_path(args, "clusters_tsv", "_clusters.tsv")  # --output id=PATH (api 0.8)
     write.table(data.frame(cell_id = colnames(so), cluster = as.character(so$seurat_clusters)),
                 file = out, sep = "\t", quote = FALSE, row.names = FALSE)
     attrs$path <- out
