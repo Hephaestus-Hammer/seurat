@@ -30,4 +30,3 @@ Thumbs.db
 # pixi environments
 .pixi/*
 !.pixi/config.toml
-__pycache__/
